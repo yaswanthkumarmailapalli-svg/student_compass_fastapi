@@ -1,0 +1,291 @@
+{
+  "source": "yaswanthkumarmailapalli-svg/Student-dropout-predictor",
+  "scikit_learn_version": "1.7.2",
+  "model_class": "RandomForestClassifier",
+  "n_estimators": 300,
+  "enrolled_threshold": 0.4,
+  "classes": [
+    "Dropout",
+    "Enrolled",
+    "Graduate"
+  ],
+  "feature_columns": [
+    "Marital status",
+    "Application mode",
+    "Application order",
+    "Course",
+    "Daytime/evening attendance\t",
+    "Previous qualification",
+    "Previous qualification (grade)",
+    "Nacionality",
+    "Mother's qualification",
+    "Father's qualification",
+    "Mother's occupation",
+    "Father's occupation",
+    "Admission grade",
+    "Displaced",
+    "Educational special needs",
+    "Debtor",
+    "Tuition fees up to date",
+    "Gender",
+    "Scholarship holder",
+    "Age at enrollment",
+    "International",
+    "Curricular units 1st sem (credited)",
+    "Curricular units 1st sem (enrolled)",
+    "Curricular units 1st sem (evaluations)",
+    "Curricular units 1st sem (approved)",
+    "Curricular units 1st sem (grade)",
+    "Curricular units 1st sem (without evaluations)",
+    "Curricular units 2nd sem (credited)",
+    "Curricular units 2nd sem (enrolled)",
+    "Curricular units 2nd sem (evaluations)",
+    "Curricular units 2nd sem (approved)",
+    "Curricular units 2nd sem (grade)",
+    "Curricular units 2nd sem (without evaluations)",
+    "Unemployment rate",
+    "Inflation rate",
+    "GDP"
+  ],
+  "metrics_by_horizon": {
+    "enrol": {
+      "accuracy": 0.5163841807909605,
+      "macro_f1": 0.4717235756968446,
+      "weighted_f1": 0.5180308654313094,
+      "dropout_precision": 0.925,
+      "dropout_recall": 0.2605633802816901,
+      "dropout_f1": 0.4065934065934066,
+      "classes": [
+        "Dropout",
+        "Enrolled",
+        "Graduate"
+      ],
+      "confusion_matrix": [
+        [
+          74,
+          104,
+          106
+        ],
+        [
+          3,
+          91,
+          65
+        ],
+        [
+          3,
+          147,
+          292
+        ]
+      ],
+      "n_test": 885
+    },
+    "sem1": {
+      "accuracy": 0.6847457627118644,
+      "macro_f1": 0.6284503577883025,
+      "weighted_f1": 0.6834818711421663,
+      "dropout_precision": 0.9478260869565217,
+      "dropout_recall": 0.38380281690140844,
+      "dropout_f1": 0.5463659147869674,
+      "classes": [
+        "Dropout",
+        "Enrolled",
+        "Graduate"
+      ],
+      "confusion_matrix": [
+        [
+          109,
+          128,
+          47
+        ],
+        [
+          2,
+          115,
+          42
+        ],
+        [
+          4,
+          56,
+          382
+        ]
+      ],
+      "n_test": 885
+    },
+    "sem2": {
+      "accuracy": 0.9028248587570622,
+      "macro_f1": 0.8818020217844845,
+      "weighted_f1": 0.9033654511485044,
+      "dropout_precision": 0.9568627450980393,
+      "dropout_recall": 0.8591549295774648,
+      "dropout_f1": 0.9053803339517625,
+      "classes": [
+        "Dropout",
+        "Enrolled",
+        "Graduate"
+      ],
+      "confusion_matrix": [
+        [
+          244,
+          22,
+          18
+        ],
+        [
+          9,
+          133,
+          17
+        ],
+        [
+          2,
+          18,
+          422
+        ]
+      ],
+      "n_test": 885
+    }
+  },
+  "feature_importances": [
+    {
+      "name": "Curricular units 2nd sem (approved)",
+      "importance": 0.16043738345585984
+    },
+    {
+      "name": "Curricular units 1st sem (approved)",
+      "importance": 0.10186820685245154
+    },
+    {
+      "name": "Curricular units 2nd sem (grade)",
+      "importance": 0.10091967643162524
+    },
+    {
+      "name": "Curricular units 1st sem (grade)",
+      "importance": 0.06961715532509252
+    },
+    {
+      "name": "Curricular units 2nd sem (evaluations)",
+      "importance": 0.0401174759507594
+    },
+    {
+      "name": "Age at enrollment",
+      "importance": 0.03928542451063855
+    },
+    {
+      "name": "Admission grade",
+      "importance": 0.03777633391115712
+    },
+    {
+      "name": "Tuition fees up to date",
+      "importance": 0.03299971270145571
+    },
+    {
+      "name": "Previous qualification (grade)",
+      "importance": 0.032995638152215644
+    },
+    {
+      "name": "Course",
+      "importance": 0.030961594292506965
+    },
+    {
+      "name": "Curricular units 1st sem (evaluations)",
+      "importance": 0.030283290050543123
+    },
+    {
+      "name": "Father's occupation",
+      "importance": 0.027104583416352246
+    },
+    {
+      "name": "Inflation rate",
+      "importance": 0.025719683511221832
+    },
+    {
+      "name": "Unemployment rate",
+      "importance": 0.024536425734958216
+    },
+    {
+      "name": "GDP",
+      "importance": 0.023836696813868533
+    },
+    {
+      "name": "Curricular units 2nd sem (enrolled)",
+      "importance": 0.02373539666909579
+    },
+    {
+      "name": "Mother's occupation",
+      "importance": 0.023511463353879023
+    },
+    {
+      "name": "Scholarship holder",
+      "importance": 0.02093302207136306
+    },
+    {
+      "name": "Curricular units 1st sem (enrolled)",
+      "importance": 0.020208549989690888
+    },
+    {
+      "name": "Mother's qualification",
+      "importance": 0.020145336619048992
+    },
+    {
+      "name": "Application mode",
+      "importance": 0.01983641811725737
+    },
+    {
+      "name": "Father's qualification",
+      "importance": 0.019168406422882818
+    },
+    {
+      "name": "Application order",
+      "importance": 0.012228499284935976
+    },
+    {
+      "name": "Debtor",
+      "importance": 0.011886869022931049
+    },
+    {
+      "name": "Gender",
+      "importance": 0.011305399863289215
+    },
+    {
+      "name": "Displaced",
+      "importance": 0.008310243566410833
+    },
+    {
+      "name": "Curricular units 1st sem (credited)",
+      "importance": 0.006532629531987027
+    },
+    {
+      "name": "Curricular units 2nd sem (credited)",
+      "importance": 0.0059231217621723686
+    },
+    {
+      "name": "Previous qualification",
+      "importance": 0.005062279122276864
+    },
+    {
+      "name": "Curricular units 2nd sem (without evaluations)",
+      "importance": 0.0033594635581871033
+    },
+    {
+      "name": "Curricular units 1st sem (without evaluations)",
+      "importance": 0.002989691719794206
+    },
+    {
+      "name": "Marital status",
+      "importance": 0.0026274775347989235
+    },
+    {
+      "name": "Daytime/evening attendance",
+      "importance": 0.002295994842201849
+    },
+    {
+      "name": "Nacionality",
+      "importance": 0.0008708785639666442
+    },
+    {
+      "name": "International",
+      "importance": 0.0004698577021790948
+    },
+    {
+      "name": "Educational special needs",
+      "importance": 0.0001397195709445307
+    }
+  ]
+}
