@@ -1,296 +1,668 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Student Compass | Early Warning System</title>
-<script>
-try{var t=localStorage.getItem('sc-theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');
-if(localStorage.getItem('sc-nav')==='pinned')document.documentElement.classList.add('pinned');}catch(e){}
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Compass | Early Warning System</title>
+  <script>
+    try {
+      var t = localStorage.getItem('sc-theme'); document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+      if (localStorage.getItem('sc-nav') === 'pinned') document.documentElement.classList.add('pinned');
+    } catch (e) { }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-<a class="skip" href="#main">Skip to main content</a>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
- <symbol id="i-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
- <symbol id="i-chart" viewBox="0 0 24 24"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></symbol>
- <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
- <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
- <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
- <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
- <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
- <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
- <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
- <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
- <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
- <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
- <symbol id="i-check" viewBox="0 0 24 24"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></symbol>
- <symbol id="i-plus" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 12h8"/><path d="M12 8v8"/></symbol>
- <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
- <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
- <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></symbol>
- <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
- <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
-</svg>
+  <a class="skip" href="#main">Skip to main content</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-dashboard" viewBox="0 0 24 24">
+      <rect width="7" height="9" x="3" y="3" rx="1" />
+      <rect width="7" height="5" x="14" y="3" rx="1" />
+      <rect width="7" height="9" x="14" y="12" rx="1" />
+      <rect width="7" height="5" x="3" y="16" rx="1" />
+    </symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24">
+      <path d="M12 16v5" />
+      <path d="M16 14v7" />
+      <path d="M20 10v11" />
+      <path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15" />
+      <path d="M4 18v3" />
+      <path d="M8 14v7" />
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+    </symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24">
+      <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+      <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="8" />
+      <path d="m21 21-4.3-4.3" />
+    </symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24">
+      <path
+        d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+      <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M4 6h16" />
+      <path d="M4 12h16" />
+      <path d="M4 18h16" />
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2" />
+      <path d="M12 20v2" />
+      <path d="m4.93 4.93 1.41 1.41" />
+      <path d="m17.66 17.66 1.41 1.41" />
+      <path d="M2 12h2" />
+      <path d="M20 12h2" />
+      <path d="m6.34 17.66-1.41 1.41" />
+      <path d="m19.07 4.93-1.41 1.41" />
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+    </symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path d="m6 9 6 6 6-6" />
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24">
+      <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+      <path d="M12 9v4" />
+      <path d="M12 17h.01" />
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 6v6l4 2" />
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M21.801 10A10 10 0 1 1 17 3.335" />
+      <path d="m9 11 3 3L22 4" />
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <rect width="18" height="18" x="3" y="3" rx="2" />
+      <path d="M8 12h8" />
+      <path d="M12 8v8" />
+    </symbol>
+    <symbol id="i-send" viewBox="0 0 24 24">
+      <path
+        d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
+      <path d="m21.854 2.147-10.94 10.939" />
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path
+        d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+      <path d="m9 12 2 2 4-4" />
+    </symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" />
+      <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" />
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 15V3" />
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <path d="m7 10 5 5 5-5" />
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </symbol>
+  </svg>
 
-<div class="app">
-<div class="sidebar-slot">
-<aside class="sidebar" id="sidebar" aria-label="Primary">
-  <div class="brand">
-    <div class="emblem" aria-hidden="true"><svg class="ic"><use href="#i-compass"/></svg></div>
-    <span class="fade">Student <b>Compass</b></span>
-  </div>
-  <div class="navlabel fade">Workspace</div>
-  <nav class="nav" id="nav" aria-label="Sections">
-    <a class="active" href="#overview" data-target="overview" aria-current="true"><svg class="ic" aria-hidden="true"><use href="#i-dashboard"/></svg><span class="fade">Overview</span></a>
-    <a href="#students" data-target="students"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span class="fade">Student review queue</span></a>
-    <a href="#insights" data-target="insights"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span class="fade">Model insights</span></a>
-    <a href="#interventions" data-target="interventions"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg><span class="fade">Intervention routing</span></a>
-    <a href="#alerts" data-target="alerts"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg><span class="fade">Alerts &amp; outreach</span></a>
-    <a href="#privacy" data-target="privacy"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span class="fade">Privacy &amp; fairness</span></a>
-  </nav>
-  <div class="side-note fade"><strong>Early support, not labels.</strong>Risk scores are prompts for a supportive human review. They should never be used as the sole basis for academic decisions.</div>
-</aside>
-</div>
-<div class="scrim" id="scrim"></div>
-
-<main id="main" tabindex="-1">
-<header class="top">
-  <button class="icon-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
-  <nav class="crumb" aria-label="Breadcrumb"><span class="root">Student Success</span><span class="sep">/</span><span class="root">Early Warning</span><span class="sep">/</span><strong id="crumb">Overview</strong></nav>
-  <div class="hsearch"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="globalSearch" type="text" placeholder="Search students or drivers…" aria-label="Search students or drivers" autocomplete="off"></div>
-  <div class="top-actions">
-    <button class="icon-btn" id="themeToggle" aria-label="Switch to light theme" title="Toggle theme"><svg class="ic i-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic i-moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
-    <div class="dropdown">
-      <button class="icon-btn" data-menu="notifMenu" aria-label="Notifications" aria-haspopup="menu" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span class="badge" id="notifBadge" hidden>0</span></button>
-      <div class="menu" id="notifMenu" role="menu" aria-label="Notifications"></div>
+  <div class="app">
+    <div class="sidebar-slot">
+      <aside class="sidebar" id="sidebar" aria-label="Primary">
+        <div class="brand">
+          <div class="emblem" aria-hidden="true"><svg class="ic">
+              <use href="#i-compass" />
+            </svg></div>
+          <span class="fade">Student <b>Compass</b></span>
+        </div>
+        <div class="navlabel fade">Workspace</div>
+        <nav class="nav" id="nav" aria-label="Sections">
+          <a class="active" href="#overview" data-target="overview" aria-current="true"><svg class="ic"
+              aria-hidden="true">
+              <use href="#i-dashboard" />
+            </svg><span class="fade">Overview</span></a>
+          <a href="#students" data-target="students"><svg class="ic" aria-hidden="true">
+              <use href="#i-users" />
+            </svg><span class="fade">Student review queue</span></a>
+          <a href="#insights" data-target="insights"><svg class="ic" aria-hidden="true">
+              <use href="#i-chart" />
+            </svg><span class="fade">Model insights</span></a>
+          <a href="#interventions" data-target="interventions"><svg class="ic" aria-hidden="true">
+              <use href="#i-wallet" />
+            </svg><span class="fade">Intervention routing</span></a>
+          <a href="#alerts" data-target="alerts"><svg class="ic" aria-hidden="true">
+              <use href="#i-send" />
+            </svg><span class="fade">Alerts &amp; outreach</span></a>
+          <a href="#privacy" data-target="privacy"><svg class="ic" aria-hidden="true">
+              <use href="#i-shield" />
+            </svg><span class="fade">Privacy &amp; fairness</span></a>
+        </nav>
+        <div class="side-note fade"><strong>Early support, not labels.</strong>Risk scores are prompts for a supportive
+          human review. They should never be used as the sole basis for academic decisions.</div>
+      </aside>
     </div>
-    <div class="dropdown">
-      <button class="profile-btn" data-menu="profileMenu" aria-label="Workspace options" aria-haspopup="menu" aria-expanded="false"><span class="avatar">SC</span><span class="pname">Workspace</span><svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></button>
-      <div class="menu" id="profileMenu" role="menu" aria-label="Account">
-        <div class="menu-head"><strong>Student Compass</strong><span>Workspace options</span></div>
-        <button class="menu-item" role="menuitemradio" data-theme-opt="dark" aria-checked="true"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><span>Dark theme</span></button>
-        <button class="menu-item" role="menuitemradio" data-theme-opt="light" aria-checked="false"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg><span>Light theme</span></button>
-        <button class="menu-item" role="menuitem" data-action="export-csv"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>Export review list</span></button>
+    <div class="scrim" id="scrim"></div>
+
+    <main id="main" tabindex="-1">
+      <header class="top">
+        <button class="icon-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false"
+          aria-controls="sidebar"><svg class="ic" aria-hidden="true">
+            <use href="#i-menu" />
+          </svg></button>
+        <nav class="crumb" aria-label="Breadcrumb"><span class="root">Student Success</span><span
+            class="sep">/</span><span class="root">Early Warning</span><span class="sep">/</span><strong
+            id="crumb">Overview</strong></nav>
+        <div class="hsearch"><svg class="ic" aria-hidden="true">
+            <use href="#i-search" />
+          </svg><input id="globalSearch" type="text" placeholder="Search students or drivers…"
+            aria-label="Search students or drivers" autocomplete="off"></div>
+        <div class="top-actions">
+          <button class="icon-btn" id="themeToggle" aria-label="Switch to light theme" title="Toggle theme"><svg
+              class="ic i-sun" aria-hidden="true">
+              <use href="#i-sun" />
+            </svg><svg class="ic i-moon" aria-hidden="true">
+              <use href="#i-moon" />
+            </svg></button>
+          <div class="dropdown">
+            <button class="icon-btn" data-menu="notifMenu" aria-label="Notifications" aria-haspopup="menu"
+              aria-expanded="false"><svg class="ic" aria-hidden="true">
+                <use href="#i-bell" />
+              </svg><span class="badge" id="notifBadge" hidden>0</span></button>
+            <div class="menu" id="notifMenu" role="menu" aria-label="Notifications"></div>
+          </div>
+          <div class="dropdown">
+            <button class="profile-btn" data-menu="profileMenu" aria-label="Workspace options" aria-haspopup="menu"
+              aria-expanded="false"><span class="avatar">SC</span><span class="pname">Workspace</span><svg class="ic"
+                aria-hidden="true">
+                <use href="#i-chevron" />
+              </svg></button>
+            <div class="menu" id="profileMenu" role="menu" aria-label="Account">
+              <div class="menu-head"><strong>Student Compass</strong><span>Workspace options</span></div>
+              <button class="menu-item" role="menuitemradio" data-theme-opt="dark" aria-checked="true"><svg class="ic"
+                  aria-hidden="true">
+                  <use href="#i-moon" />
+                </svg><span>Dark theme</span></button>
+              <button class="menu-item" role="menuitemradio" data-theme-opt="light" aria-checked="false"><svg class="ic"
+                  aria-hidden="true">
+                  <use href="#i-sun" />
+                </svg><span>Light theme</span></button>
+              <button class="menu-item" role="menuitem" data-action="export-csv"><svg class="ic" aria-hidden="true">
+                  <use href="#i-download" />
+                </svg><span>Export review list</span></button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <h1 class="page-title">Advisor overview</h1>
+      <p class="page-sub">Early-warning risk, explainability and supportive outreach. Every score is decision support
+        for a human advisor, never a final decision.</p>
+
+      <section class="datasource" aria-label="Data source">
+        <div class="ds-item"><small>Data source</small><strong id="dsSource">MySQL · dropout_predictor</strong></div>
+        <div class="ds-item"><small>Records loaded</small><strong id="dsRecords">0</strong></div>
+        <div class="ds-item"><small>Predictions</small><strong id="dsPred">FastAPI live inference</strong></div>
+        <div class="ds-item"><small>ML prediction API</small><strong id="dsApi"
+            class="apistate-off">Connecting…</strong></div>
+        <div class="ds-item"><small>Assignment storage</small><strong id="dsStore">MySQL (prediction_records)</strong>
+        </div>
+        <div class="ds-actions"><button class="secondary" data-action="refresh-all">Refresh MySQL</button></div>
+      </section>
+
+      <section class="mode" aria-label="Prediction mode">
+        <div><strong>① Prediction-time mode · Leakage guardrail</strong><small>Choose when the prediction is made or
+            inspect archived upload batches stored in MySQL.</small></div>
+        <div class="mode-right">
+          <label class="sr-only" for="modeSelect">Prediction time mode</label>
+          <select id="modeSelect">
+            <option value="enrol">At enrollment</option>
+            <option value="sem1">After semester 1</option>
+            <option value="sem2">After semester 2</option>
+          </select>
+          <label class="sr-only" for="batchSelect">Dataset batch history</label>
+          <select id="batchSelect" title="Switch between latest upload and archived batches">
+            <option value="latest">Latest upload (current)</option>
+          </select>
+          <span id="modeStatus" class="pill low">Enrollment-safe fields</span>
+        </div>
+      </section>
+
+      <div class="section-head">
+        <h2>Cohort overview</h2>
+        <p id="overviewNote">Calculated live from MySQL records for the active prediction horizon.</p>
       </div>
+      <section id="overview">
+        <div class="grid">
+          <div class="kpi">
+            <div class="kpi-top"><span class="label">Records assessed</span><span class="icon-chip"><svg class="ic"
+                  aria-hidden="true">
+                  <use href="#i-users" />
+                </svg></span></div>
+            <div class="value" id="kpiTotal">0</div>
+            <div class="hint" id="kpiTotalHint">MySQL records</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><span class="label">High-priority reviews</span><span class="icon-chip c-danger"><svg
+                  class="ic" aria-hidden="true">
+                  <use href="#i-alert" />
+                </svg></span></div>
+            <div class="value" id="kpiHigh">0</div>
+            <div class="hint" id="kpiHighHint"></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><span class="label">Medium-priority reviews</span><span
+                class="icon-chip c-warning"><svg class="ic" aria-hidden="true">
+                  <use href="#i-clock" />
+                </svg></span></div>
+            <div class="value" id="kpiMedium">0</div>
+            <div class="hint" id="kpiMediumHint"></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><span class="label">Interventions completed</span><span
+                class="icon-chip c-success"><svg class="ic" aria-hidden="true">
+                  <use href="#i-check" />
+                </svg></span></div>
+            <div class="value" id="kpiDone">0</div>
+            <div class="hint" id="kpiDoneHint"></div>
+            <div class="track" id="kpiTrackWrap" role="progressbar"
+              aria-label="Share of started interventions that are completed" aria-valuemin="0" aria-valuemax="100"
+              aria-valuenow="0"><i id="kpiTrack" style="width:0"></i></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Risk distribution</h3>
+              <div class="sub" id="distSub">Calculated from MySQL records · outcome classes are predictions, not
+                confirmed outcomes</div>
+            </div>
+            <div class="actions"><span class="pill high" id="mcDropout">Dropout: 0</span><span class="pill medium"
+                id="mcEnrolled">Enrolled: 0</span><span class="pill low" id="mcGraduate">Graduate: 0</span></div>
+          </div>
+          <div id="distBody"></div>
+          <div class="sub" id="distNote"></div>
+        </div>
+      </section>
+
+      <div class="section-head">
+        <h2>Review &amp; analysis</h2>
+        <p>Prioritised students, model explainability and support routing.</p>
+      </div>
+      <section id="students" class="panel section" aria-labelledby="studentsTitle">
+        <div class="panel-head">
+          <div>
+            <h3 id="studentsTitle">② Ranked student review list</h3>
+            <div class="sub">Ranked by dropout probability, then support urgency (0–3), then priority tie-breaker.
+              PII-masked IDs.</div>
+          </div>
+          <div class="actions">
+            <button data-action="open-assess"><svg class="ic" aria-hidden="true">
+                <use href="#i-plus" />
+              </svg> Assess Student</button>
+            <button class="secondary" data-action="open-upload">Upload Batch CSV / Excel</button>
+            <button class="secondary" data-action="export-csv">Export review list</button>
+          </div>
+        </div>
+        <div class="filters" role="search">
+          <input id="search" type="text" placeholder="Search masked ID, driver or support route…"
+            aria-label="Search by student ID, top driver or support route" autocomplete="off">
+          <select id="riskFilter" aria-label="Filter by risk tier">
+            <option value="all">All risk tiers</option>
+            <option>High</option>
+            <option>Medium</option>
+            <option>Low</option>
+          </select>
+          <select id="routeFilter" aria-label="Filter by support route">
+            <option value="all">All support routes</option>
+            <option>Scholarship</option>
+            <option>Counselling</option>
+            <option>Dual support</option>
+            <option>Academic</option>
+          </select>
+          <select id="statusFilter" aria-label="Filter by intervention status">
+            <option value="all">All statuses</option>
+            <option>Unassigned</option>
+            <option>Assigned</option>
+            <option>In Progress</option>
+            <option>Completed</option>
+          </select>
+        </div>
+        <div class="queue-meta"><span class="sub" id="queueCount" role="status" aria-live="polite">Loading...</span>
+        </div>
+        <div class="table-wrap" id="queueTable">
+          <table>
+            <caption class="sr-only">Students ranked by dropout risk and support urgency</caption>
+            <thead>
+              <tr>
+                <th scope="col">Priority</th>
+                <th scope="col">Student</th>
+                <th scope="col">Dropout risk</th>
+                <th scope="col">Tier</th>
+                <th scope="col">Top driver</th>
+                <th scope="col">Suggested route</th>
+                <th scope="col">Status</th>
+                <th scope="col"><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="studentRows"></tbody>
+          </table>
+        </div>
+        <div class="empty hidden" id="queueEmpty"><strong id="emptyTitle">No records loaded</strong><span
+            id="emptyText"></span><br>
+          <div class="actions" style="justify-content:center;margin-top:14px"><button data-action="open-assess">+ Assess
+              Student</button><button class="secondary" data-action="open-upload">Upload Batch CSV /
+              Excel</button><button class="secondary hidden" id="emptyClear" data-action="clear-filters">Clear
+              filters</button></div>
+        </div>
+        <div class="sub" style="margin-top:12px">Connected directly to FastAPI &amp; MySQL
+          (<code>dropout_predictor.prediction_records</code>).</div>
+      </section>
+
+      <div class="two">
+        <section id="insights" class="panel section" aria-labelledby="insTitle">
+          <div class="panel-head">
+            <div>
+              <h3 id="insTitle">③ Model insights &amp; explainability</h3>
+              <div class="sub" id="insightModelSummary">Live explanation for the selected prediction horizon</div>
+            </div><span class="tag" id="insightModelBadge">Loading model status…</span>
+          </div>
+          <div id="insightMetrics" class="metric-tiles"></div>
+          <div id="featureList"></div>
+          <div class="insight-grid">
+            <section class="insight-card" aria-labelledby="driverChartTitle">
+              <h4 id="driverChartTitle">Cohort Risk Driver Frequency</h4>
+              <div class="sub">Share of high- and medium-priority students with each risk signal</div>
+              <div id="cohortDrivers"></div>
+            </section>
+            <section class="insight-card" aria-labelledby="ruleChartTitle">
+              <h4 id="ruleChartTitle">Active Scoring Rule Weights</h4>
+              <div class="sub" id="ruleHorizonLabel"></div>
+              <div class="sub" id="modelConfigSub" hidden></div>
+              <div id="ruleWeights"></div>
+              <div id="modelConfigRows" class="model-config-rows" hidden></div>
+            </section>
+            <section class="insight-card" aria-labelledby="tierChartTitle">
+              <h4 id="tierChartTitle">Risk Tier Distribution</h4>
+              <div class="sub">Predicted class and mean dropout probability</div>
+              <div id="insightTiers"></div>
+            </section>
+            <section class="insight-card" aria-labelledby="subgroupChartTitle">
+              <h4 id="subgroupChartTitle">Subgroup Fairness Monitor</h4>
+              <div class="sub">Descriptive monitoring from saved cohort records</div>
+              <div class="table-wrap">
+                <table class="insight-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Group</th>
+                      <th scope="col">Students</th>
+                      <th scope="col">High risk</th>
+                      <th scope="col">Avg. risk</th>
+                    </tr>
+                  </thead>
+                  <tbody id="insightSubgroups"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+          <div class="alertbox" id="modeNote"></div>
+          <div class="alertbox">Feature importance is not causation. The trained model includes age and gender inputs;
+            review performance and subgroup outcomes carefully before using its scores to guide support.</div>
+        </section>
+        <section id="interventions" class="panel section" aria-labelledby="intTitle">
+          <div class="panel-head">
+            <div>
+              <h3 id="intTitle">④ Intervention routing</h3>
+              <div class="sub">Illustrative rules only; verify support needs with the student and advisor.</div>
+            </div>
+          </div>
+          <div class="metric-row">
+            <div><strong>Scholarship / financial aid</strong>
+              <div class="sub">Fee arrears, debtor concern, aid eligibility</div>
+            </div><span class="pill medium">Scholarship</span>
+          </div>
+          <div class="metric-row">
+            <div><strong>Counselling / wellbeing</strong>
+              <div class="sub">Student-requested support or advisor concern</div>
+            </div><span class="pill low">Counselling</span>
+          </div>
+          <div class="metric-row">
+            <div><strong>Dual support</strong>
+              <div class="sub">Financial and academic/wellbeing needs</div>
+            </div><span class="pill high">Dual support</span>
+          </div>
+          <div class="metric-row">
+            <div><strong>Academic mentoring</strong>
+              <div class="sub">Low course progress or prerequisite readiness</div>
+            </div><span class="tag">Academic</span>
+          </div>
+          <div class="successbox"><strong>Lifecycle:</strong> Unassigned → Assigned → In Progress → Completed. Confirm
+            circumstances with the student before assigning support; the backend currently stores advisor notes but does
+            not enforce a mandatory verification gate.</div>
+        </section>
+      </div>
+
+      <section class="panel section" id="evaluation" aria-labelledby="evalTitle">
+        <div class="panel-head">
+          <div>
+            <h3 id="evalTitle">⑤ Model evaluation</h3>
+            <div class="sub">Validation results are unavailable until the trained model and test split are supplied.
+            </div>
+          </div><span class="pill medium" id="evalStatus">Loading…</span>
+        </div>
+        <div id="evalBody"></div>
+        <div class="alertbox"><strong>Why dropout recall and precision matter:</strong> recall shows how many students
+          who go on to drop out were flagged in time, and precision shows how many flags led to a justified support
+          conversation.</div>
+      </section>
+
+      <div class="two">
+        <section class="panel" aria-labelledby="triTitle">
+          <div class="panel-head">
+            <div>
+              <h3 id="triTitle">⑥ Advisor triage</h3>
+              <div class="sub">Live MySQL pipeline counts, updated as you assign and progress interventions.</div>
+            </div>
+          </div>
+          <div class="metric-row"><span>Unassigned high-risk reviews</span><strong class="red"
+              id="ctUnassigned">0</strong></div>
+          <div class="metric-row"><span>Assigned (not started)</span><strong class="blue" id="ctAssigned">0</strong>
+          </div>
+          <div class="metric-row"><span>In progress</span><strong class="amber" id="ctProgress">0</strong></div>
+          <div class="metric-row"><span>Completed</span><strong class="green" id="ctCompleted">0</strong></div>
+          <button class="outline" style="margin-top:14px" data-action="open-triage">Open triage tasks</button>
+        </section>
+        <section class="panel" aria-labelledby="limTitle">
+          <div class="panel-head">
+            <div>
+              <h3 id="limTitle">Limitations of predictions</h3>
+              <div class="sub">Read before acting on any score.</div>
+            </div>
+          </div>
+          <ul class="list limits">
+            <li>Scores are probabilistic signals, not diagnoses and not statements about a student's ability or future.
+            </li>
+            <li>Drivers show what influenced the model, not the cause of a student's situation.</li>
+            <li>Model signals are unverified. Only an advisor conversation can establish a student's actual
+              circumstances.</li>
+            <li>Subgroup flag-rate monitoring is descriptive only; a ground-truth fairness audit is still required.</li>
+            <li>Never use a score as the sole basis for an academic or administrative decision.</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="section-head">
+        <h2>Outreach &amp; governance</h2>
+        <p>Supportive communication and live backend safeguards that keep the system fair and leak-free.</p>
+      </div>
+      <section id="alerts" class="panel section" aria-labelledby="alTitle">
+        <div class="panel-head">
+          <div>
+            <h3 id="alTitle">⑦ Alerts &amp; outreach</h3>
+            <div class="sub">Send supportive student messages or advisor alerts through the configured SMTP provider.
+              Ethereal captures test messages for preview.</div>
+          </div><span class="tag" id="outreachLogStatus">Ready</span>
+        </div>
+        <div class="actions" style="margin-bottom:18px"><label class="sub" for="previewStudent" style="margin:0">Preview
+            outreach for</label><select id="previewStudent"></select><span class="muted">Follows the student last opened
+            in the review queue</span></div>
+        <div class="two">
+          <div><span class="pill high">Advisor notification</span>
+            <p><strong id="advSubject">Review requested</strong></p>
+            <p class="sub">Clinical and factual. Includes the model signal and verification checklist. Explicitly framed
+              as decision support.</p><button data-action="preview-advisor">Preview advisor email (copy only)</button>
+          </div>
+          <div><span class="pill low">Student message</span>
+            <p><strong>Let's check in about your progress</strong></p>
+            <p class="sub">Supportive and non-stigmatizing. Never includes scores, risk tiers, or model drivers.</p>
+            <button class="secondary" data-action="preview-student">Preview student message (copy only)</button>
+          </div>
+        </div>
+        <div class="field-grid" style="margin-top:18px">
+          <label class="field">Message type<select id="outreachChannel">
+              <option value="advisor">Advisor alert</option>
+              <option value="student">Student check-in</option>
+            </select></label>
+          <label class="field">Recipient email<input type="email" id="outreachRecipient"
+              value="studentscholarshippredictor@gmail.com" maxlength="255" required></label>
+        </div>
+        <div class="actions" style="margin-top:12px"><button data-action="send-outreach" id="sendOutreachBtn">Send
+            Outreach Email</button><span class="muted">Student messages require a saved student email address.</span>
+        </div>
+        <div id="outreachConfirmation" class="alertbox" hidden></div>
+        <div style="margin-top:18px">
+          <h4>Sent email history</h4>
+          <div id="outreachHistory" class="sub">Loading outreach history…</div>
+        </div>
+      </section>
+
+      <section id="privacy" class="panel section" aria-labelledby="privTitle">
+        <div class="panel-head">
+          <div>
+            <h3 id="privTitle">⑧ Privacy, fairness &amp; leakage safeguards</h3>
+            <div class="sub">Access audit log &amp; descriptive subgroup risk-flag monitoring</div>
+          </div><span class="pill low" id="govBadge">Safeguards active</span>
+        </div>
+        <div class="table-wrap">
+          <table class="fair-table">
+            <caption class="sr-only">Fairness and governance audit</caption>
+            <thead>
+              <tr>
+                <th scope="col">Check</th>
+                <th scope="col">Status</th>
+                <th scope="col">Live MySQL Evidence</th>
+              </tr>
+            </thead>
+            <tbody id="privacyAuditRows"></tbody>
+          </table>
+        </div>
+        <div id="subgroupFairnessWrap" style="margin-top:16px"></div>
+        <div class="alertbox"><strong>Leakage warning:</strong> “Status” is blocked at validation time. First-semester
+          features are excluded at enrollment; second-semester features are excluded until the After semester 2 horizon.
+          Strict feature allowlists are applied before scoring.</div>
+      </section>
+
+      <section class="section" id="scholarship-email">
+        <div class="section-head">
+          <h2>Scholarship Email Management</h2>
+          <p>Preview and send scholarship verification emails. Ethereal is a capture-only test mailbox; real delivery
+            requires a real SMTP account.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Send Scholarship Notification</h3>
+          </div>
+
+          <label for="scholarshipApplicationId">
+            Scholarship Application
+          </label>
+
+          <select id="scholarshipApplicationId">
+            <option value="">Loading applications…</option>
+          </select>
+
+          <label for="scholarshipRecipient">Coordinator email</label>
+          <input type="email" id="scholarshipRecipient" maxlength="255" readonly aria-readonly="true"
+            placeholder="Loaded from the selected college administrator">
+
+          <div class="actions" style="margin-top:16px">
+            <button data-action="preview-scholarship-email" id="previewScholarshipBtn">
+              Preview Email
+            </button>
+            <button data-action="send-scholarship-direct" id="sendScholarshipDirectBtn">Send Scholarship
+              Verification</button>
+          </div>
+
+          <div id="scholarshipSendStatus" class="alertbox" hidden aria-live="polite"></div>
+
+          <p class="sub">
+            The recipient is loaded from the selected application's college administrator record. Verify the address and
+            email contents before sending. Previewing an email does not send it.
+          </p>
+        </div>
+      </section>
+
+      <div class="footer">Student Compass · FastAPI + MySQL Production Architecture · “Early support, not labels.”</div>
+    </main>
+  </div>
+
+  <!-- DETAIL & EXPLAINABILITY MODAL -->
+  <div class="modal-bg" id="detailModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+      <div class="modal-head">
+        <div>
+          <h2 id="modalName">Student detail</h2>
+          <div class="sub" id="modalSub"></div>
+        </div><button class="secondary" data-action="close-modal">Close</button>
+      </div>
+      <div class="modal-grid" id="modalGrid"></div>
+      <div class="actions" style="margin:12px 0"><label class="sub" for="detailStudentEmail" style="margin:0">Student
+          email</label><input type="email" id="detailStudentEmail" maxlength="255"
+          placeholder="student@example.edu"><button class="secondary" data-action="save-student-email"
+          id="saveStudentEmailBtn">Save email</button></div>
+      <div class="block signal">
+        <h3>Advisor review signals · not SHAP</h3>
+        <p id="modalSignal"></p>
+        <div id="modalContribs" class="contrib-list"></div>
+      </div>
+      <div class="block verified">
+        <h3>Verified by advisor (MySQL)</h3>
+        <p id="modalVerified"></p>
+      </div>
+      <div class="alertbox">This is decision support, not a diagnosis or final decision. Confirm the information with
+        the student before taking action.</div>
+      <div class="actions" id="modalActions"></div>
     </div>
   </div>
-</header>
 
-<h1 class="page-title">Advisor overview</h1>
-<p class="page-sub">Early-warning risk, explainability and supportive outreach. Every score is decision support for a human advisor, never a final decision.</p>
-
-<section class="datasource" aria-label="Data source">
- <div class="ds-item"><small>Data source</small><strong id="dsSource">MySQL · dropout_predictor</strong></div>
- <div class="ds-item"><small>Records loaded</small><strong id="dsRecords">0</strong></div>
- <div class="ds-item"><small>Predictions</small><strong id="dsPred">Flask live inference</strong></div>
- <div class="ds-item"><small>ML prediction API</small><strong id="dsApi" class="apistate-off">Connecting…</strong></div>
- <div class="ds-item"><small>Assignment storage</small><strong id="dsStore">MySQL (prediction_records)</strong></div>
- <div class="ds-actions"><button class="secondary" data-action="refresh-all">Refresh MySQL</button></div>
-</section>
-
-<section class="mode" aria-label="Prediction mode">
- <div><strong>① Prediction-time mode · Leakage guardrail</strong><small>Choose when the prediction is made or inspect archived upload batches stored in MySQL.</small></div>
- <div class="mode-right">
-   <label class="sr-only" for="modeSelect">Prediction time mode</label>
-   <select id="modeSelect"><option value="enrol">At enrollment</option><option value="sem1">After semester 1</option><option value="sem2">After semester 2</option></select>
-   <label class="sr-only" for="batchSelect">Dataset batch history</label>
-   <select id="batchSelect" title="Switch between latest upload and archived batches"><option value="latest">Latest upload (current)</option></select>
-   <span id="modeStatus" class="pill low">Enrollment-safe fields</span>
- </div>
-</section>
-
-<div class="section-head"><h2>Cohort overview</h2><p id="overviewNote">Calculated live from MySQL records for the active prediction horizon.</p></div>
-<section id="overview">
- <div class="grid">
-  <div class="kpi"><div class="kpi-top"><span class="label">Records assessed</span><span class="icon-chip"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span></div><div class="value" id="kpiTotal">0</div><div class="hint" id="kpiTotalHint">MySQL records</div></div>
-  <div class="kpi"><div class="kpi-top"><span class="label">High-priority reviews</span><span class="icon-chip c-danger"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg></span></div><div class="value" id="kpiHigh">0</div><div class="hint" id="kpiHighHint"></div></div>
-  <div class="kpi"><div class="kpi-top"><span class="label">Medium-priority reviews</span><span class="icon-chip c-warning"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span></div><div class="value" id="kpiMedium">0</div><div class="hint" id="kpiMediumHint"></div></div>
-  <div class="kpi"><div class="kpi-top"><span class="label">Interventions completed</span><span class="icon-chip c-success"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span></div><div class="value" id="kpiDone">0</div><div class="hint" id="kpiDoneHint"></div><div class="track" id="kpiTrackWrap" role="progressbar" aria-label="Share of started interventions that are completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="kpiTrack" style="width:0"></i></div></div>
- </div>
- <div class="panel">
-  <div class="panel-head">
-    <div><h3>Risk distribution</h3><div class="sub" id="distSub">Calculated from MySQL records · outcome classes are predictions, not confirmed outcomes</div></div>
-    <div class="actions"><span class="pill high" id="mcDropout">Dropout: 0</span><span class="pill medium" id="mcEnrolled">Enrolled: 0</span><span class="pill low" id="mcGraduate">Graduate: 0</span></div>
-  </div>
-  <div id="distBody"></div>
-  <div class="sub" id="distNote"></div>
- </div>
-</section>
-
-<div class="section-head"><h2>Review &amp; analysis</h2><p>Prioritised students, model explainability and support routing.</p></div>
-<section id="students" class="panel section" aria-labelledby="studentsTitle">
- <div class="panel-head">
-   <div><h3 id="studentsTitle">② Ranked student review list</h3><div class="sub">Ranked by dropout probability, then support urgency (0–3), then priority tie-breaker. PII-masked IDs.</div></div>
-   <div class="actions">
-     <button data-action="open-assess"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Assess Student</button>
-     <button class="secondary" data-action="open-upload">Upload Batch CSV / Excel</button>
-     <button class="secondary" data-action="export-csv">Export review list</button>
-   </div>
- </div>
- <div class="filters" role="search">
-  <input id="search" type="text" placeholder="Search masked ID, driver or support route…" aria-label="Search by student ID, top driver or support route" autocomplete="off">
-  <select id="riskFilter" aria-label="Filter by risk tier"><option value="all">All risk tiers</option><option>High</option><option>Medium</option><option>Low</option></select>
-  <select id="routeFilter" aria-label="Filter by support route"><option value="all">All support routes</option><option>Scholarship</option><option>Counselling</option><option>Dual support</option><option>Academic</option></select>
-  <select id="statusFilter" aria-label="Filter by intervention status"><option value="all">All statuses</option><option>Unassigned</option><option>Assigned</option><option>In Progress</option><option>Completed</option></select>
- </div>
- <div class="queue-meta"><span class="sub" id="queueCount" role="status" aria-live="polite">Loading...</span></div>
- <div class="table-wrap" id="queueTable"><table><caption class="sr-only">Students ranked by dropout risk and support urgency</caption><thead><tr><th scope="col">Priority</th><th scope="col">Student</th><th scope="col">Dropout risk</th><th scope="col">Tier</th><th scope="col">Top driver</th><th scope="col">Suggested route</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody id="studentRows"></tbody></table></div>
- <div class="empty hidden" id="queueEmpty"><strong id="emptyTitle">No records loaded</strong><span id="emptyText"></span><br><div class="actions" style="justify-content:center;margin-top:14px"><button data-action="open-assess">+ Assess Student</button><button class="secondary" data-action="open-upload">Upload Batch CSV / Excel</button><button class="secondary hidden" id="emptyClear" data-action="clear-filters">Clear filters</button></div></div>
- <div class="sub" style="margin-top:12px">Connected directly to Flask &amp; MySQL (<code>dropout_predictor.prediction_records</code>).</div>
-</section>
-
-<div class="two">
-<section id="insights" class="panel section" aria-labelledby="insTitle">
- <div class="panel-head"><div><h3 id="insTitle">③ Model insights &amp; explainability</h3><div class="sub" id="insightModelSummary">Live explanation for the selected prediction horizon</div></div><span class="tag" id="insightModelBadge">Loading model status…</span></div>
- <div id="insightMetrics" class="metric-tiles"></div>
- <div id="featureList"></div>
- <div class="insight-grid">
-  <section class="insight-card" aria-labelledby="driverChartTitle"><h4 id="driverChartTitle">Cohort Risk Driver Frequency</h4><div class="sub">Share of high- and medium-priority students with each risk signal</div><div id="cohortDrivers"></div></section>
-  <section class="insight-card" aria-labelledby="ruleChartTitle"><h4 id="ruleChartTitle">Active Scoring Rule Weights</h4><div class="sub" id="ruleHorizonLabel"></div><div class="sub" id="modelConfigSub" hidden></div><div id="ruleWeights"></div><div id="modelConfigRows" class="model-config-rows" hidden></div></section>
-  <section class="insight-card" aria-labelledby="tierChartTitle"><h4 id="tierChartTitle">Risk Tier Distribution</h4><div class="sub">Predicted class and mean dropout probability</div><div id="insightTiers"></div></section>
-  <section class="insight-card" aria-labelledby="subgroupChartTitle"><h4 id="subgroupChartTitle">Subgroup Fairness Monitor</h4><div class="sub">Descriptive monitoring from saved cohort records</div><div class="table-wrap"><table class="insight-table"><thead><tr><th scope="col">Group</th><th scope="col">Students</th><th scope="col">High risk</th><th scope="col">Avg. risk</th></tr></thead><tbody id="insightSubgroups"></tbody></table></div></section>
- </div>
- <div class="alertbox" id="modeNote"></div>
- <div class="alertbox">Feature importance is not causation. The trained model includes age and gender inputs; review performance and subgroup outcomes carefully before using its scores to guide support.</div>
-</section>
-<section id="interventions" class="panel section" aria-labelledby="intTitle">
- <div class="panel-head"><div><h3 id="intTitle">④ Intervention routing</h3><div class="sub">Illustrative rules only; verify support needs with the student and advisor.</div></div></div>
- <div class="metric-row"><div><strong>Scholarship / financial aid</strong><div class="sub">Fee arrears, debtor concern, aid eligibility</div></div><span class="pill medium">Scholarship</span></div>
- <div class="metric-row"><div><strong>Counselling / wellbeing</strong><div class="sub">Student-requested support or advisor concern</div></div><span class="pill low">Counselling</span></div>
- <div class="metric-row"><div><strong>Dual support</strong><div class="sub">Financial and academic/wellbeing needs</div></div><span class="pill high">Dual support</span></div>
- <div class="metric-row"><div><strong>Academic mentoring</strong><div class="sub">Low course progress or prerequisite readiness</div></div><span class="tag">Academic</span></div>
- <div class="successbox"><strong>Lifecycle:</strong> Unassigned → Assigned → In Progress → Completed. Confirm circumstances with the student before assigning support; the backend currently stores advisor notes but does not enforce a mandatory verification gate.</div>
-</section>
-</div>
-
-<section class="panel section" id="evaluation" aria-labelledby="evalTitle">
- <div class="panel-head"><div><h3 id="evalTitle">⑤ Model evaluation</h3><div class="sub">Validation results are unavailable until the trained model and test split are supplied.</div></div><span class="pill medium" id="evalStatus">Loading…</span></div>
- <div id="evalBody"></div>
- <div class="alertbox"><strong>Why dropout recall and precision matter:</strong> recall shows how many students who go on to drop out were flagged in time, and precision shows how many flags led to a justified support conversation.</div>
-</section>
-
-<div class="two">
-<section class="panel" aria-labelledby="triTitle">
- <div class="panel-head"><div><h3 id="triTitle">⑥ Advisor triage</h3><div class="sub">Live MySQL pipeline counts, updated as you assign and progress interventions.</div></div></div>
- <div class="metric-row"><span>Unassigned high-risk reviews</span><strong class="red" id="ctUnassigned">0</strong></div>
- <div class="metric-row"><span>Assigned (not started)</span><strong class="blue" id="ctAssigned">0</strong></div>
- <div class="metric-row"><span>In progress</span><strong class="amber" id="ctProgress">0</strong></div>
- <div class="metric-row"><span>Completed</span><strong class="green" id="ctCompleted">0</strong></div>
- <button class="outline" style="margin-top:14px" data-action="open-triage">Open triage tasks</button>
-</section>
-<section class="panel" aria-labelledby="limTitle">
- <div class="panel-head"><div><h3 id="limTitle">Limitations of predictions</h3><div class="sub">Read before acting on any score.</div></div></div>
- <ul class="list limits">
-  <li>Scores are probabilistic signals, not diagnoses and not statements about a student's ability or future.</li>
-  <li>Drivers show what influenced the model, not the cause of a student's situation.</li>
-  <li>Model signals are unverified. Only an advisor conversation can establish a student's actual circumstances.</li>
-  <li>Subgroup flag-rate monitoring is descriptive only; a ground-truth fairness audit is still required.</li>
-  <li>Never use a score as the sole basis for an academic or administrative decision.</li>
- </ul>
-</section>
-</div>
-
-<div class="section-head"><h2>Outreach &amp; governance</h2><p>Supportive communication and live backend safeguards that keep the system fair and leak-free.</p></div>
-<section id="alerts" class="panel section" aria-labelledby="alTitle">
- <div class="panel-head"><div><h3 id="alTitle">⑦ Alerts &amp; outreach</h3><div class="sub">Send supportive student messages or advisor alerts through the configured SMTP provider. Ethereal captures test messages for preview.</div></div><span class="tag" id="outreachLogStatus">Ready</span></div>
- <div class="actions" style="margin-bottom:18px"><label class="sub" for="previewStudent" style="margin:0">Preview outreach for</label><select id="previewStudent"></select><span class="muted">Follows the student last opened in the review queue</span></div>
- <div class="two">
-  <div><span class="pill high">Advisor notification</span><p><strong id="advSubject">Review requested</strong></p><p class="sub">Clinical and factual. Includes the model signal and verification checklist. Explicitly framed as decision support.</p><button data-action="preview-advisor">Preview advisor email (copy only)</button></div>
-  <div><span class="pill low">Student message</span><p><strong>Let's check in about your progress</strong></p><p class="sub">Supportive and non-stigmatizing. Never includes scores, risk tiers, or model drivers.</p><button class="secondary" data-action="preview-student">Preview student message (copy only)</button></div>
- </div>
- <div class="field-grid" style="margin-top:18px">
-  <label class="field">Message type<select id="outreachChannel"><option value="advisor">Advisor alert</option><option value="student">Student check-in</option></select></label>
-  <label class="field">Recipient email<input type="email" id="outreachRecipient" value="studentscholarshippredictor@gmail.com" maxlength="255" required></label>
- </div>
- <div class="actions" style="margin-top:12px"><button data-action="send-outreach" id="sendOutreachBtn">Send Outreach Email</button><span class="muted">Student messages require a saved student email address.</span></div>
- <div id="outreachConfirmation" class="alertbox" hidden></div>
- <div style="margin-top:18px"><h4>Sent email history</h4><div id="outreachHistory" class="sub">Loading outreach history…</div></div>
-</section>
-
-<section id="privacy" class="panel section" aria-labelledby="privTitle">
- <div class="panel-head"><div><h3 id="privTitle">⑧ Privacy, fairness &amp; leakage safeguards</h3><div class="sub">Access audit log &amp; descriptive subgroup risk-flag monitoring</div></div><span class="pill low" id="govBadge">Safeguards active</span></div>
- <div class="table-wrap"><table class="fair-table"><caption class="sr-only">Fairness and governance audit</caption><thead><tr><th scope="col">Check</th><th scope="col">Status</th><th scope="col">Live MySQL Evidence</th></tr></thead><tbody id="privacyAuditRows"></tbody></table></div>
- <div id="subgroupFairnessWrap" style="margin-top:16px"></div>
- <div class="alertbox"><strong>Leakage warning:</strong> “Status” is blocked at validation time. First-semester features are excluded at enrollment; second-semester features are excluded until the After semester 2 horizon. Strict feature allowlists are applied before scoring.</div>
-</section>
-
-<section class="section" id="scholarship-email">
-  <div class="section-head">
-    <h2>Scholarship Email Management</h2>
-    <p>Preview and send scholarship verification emails. Ethereal is a capture-only test mailbox; real delivery requires a real SMTP account.</p>
-  </div>
-
-  <div class="panel">
-    <div class="panel-head">
-      <h3>Send Scholarship Notification</h3>
+  <!-- GENERAL DIALOG MODAL (ASSESS, BATCH CSV/EXCEL, ASSIGN, TRIAGE, OUTREACH) -->
+  <div class="modal-bg top-layer" id="dialogModal">
+    <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+      <div class="modal-head">
+        <div>
+          <h2 id="dlgTitle"></h2>
+          <div class="sub" id="dlgSub"></div>
+        </div><button class="secondary" data-action="close-dialog">Close</button>
+      </div>
+      <div id="dlgBody"></div>
+      <div class="actions" id="dlgActions"></div>
     </div>
-
-    <label for="scholarshipApplicationId">
-      Scholarship Application ID
-    </label>
-
-    <input
-      type="number"
-      id="scholarshipApplicationId"
-      min="1"
-      placeholder="Enter application ID"
-      list="scholarshipApplicationOptions"
-    >
-    <datalist id="scholarshipApplicationOptions"></datalist>
-
-    <label for="scholarshipRecipient">Coordinator email</label>
-    <input type="email" id="scholarshipRecipient" maxlength="255" readonly aria-readonly="true" placeholder="Loaded from the selected college administrator">
-
-    <div class="actions" style="margin-top:16px">
-      <button
-        data-action="preview-scholarship-email"
-        id="previewScholarshipBtn"
-      >
-        Preview Email
-      </button>
-      <button data-action="send-scholarship-direct" id="sendScholarshipDirectBtn">Send Scholarship Verification</button>
-    </div>
-
-    <div id="scholarshipSendStatus" class="alertbox" hidden aria-live="polite"></div>
-
-    <p class="sub">
-      The recipient is loaded from the selected application's college administrator record. Verify the address and email contents before sending. Previewing an email does not send it.
-    </p>
   </div>
-</section>
+  <div class="toasts" id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
 
-<div class="footer">Student Compass · Flask + MySQL Production Architecture · “Early support, not labels.”</div>
-</main>
-</div>
-
-<!-- DETAIL & EXPLAINABILITY MODAL -->
-<div class="modal-bg" id="detailModal">
- <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalName">
-  <div class="modal-head"><div><h2 id="modalName">Student detail</h2><div class="sub" id="modalSub"></div></div><button class="secondary" data-action="close-modal">Close</button></div>
-  <div class="modal-grid" id="modalGrid"></div>
-  <div class="actions" style="margin:12px 0"><label class="sub" for="detailStudentEmail" style="margin:0">Student email</label><input type="email" id="detailStudentEmail" maxlength="255" placeholder="student@example.edu"><button class="secondary" data-action="save-student-email" id="saveStudentEmailBtn">Save email</button></div>
-  <div class="block signal"><h3>Advisor review signals · not SHAP</h3><p id="modalSignal"></p><div id="modalContribs" class="contrib-list"></div></div>
-  <div class="block verified"><h3>Verified by advisor (MySQL)</h3><p id="modalVerified"></p></div>
-  <div class="alertbox">This is decision support, not a diagnosis or final decision. Confirm the information with the student before taking action.</div>
-  <div class="actions" id="modalActions"></div>
- </div>
-</div>
-
-<!-- GENERAL DIALOG MODAL (ASSESS, BATCH CSV/EXCEL, ASSIGN, TRIAGE, OUTREACH) -->
-<div class="modal-bg top-layer" id="dialogModal">
- <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
-  <div class="modal-head"><div><h2 id="dlgTitle"></h2><div class="sub" id="dlgSub"></div></div><button class="secondary" data-action="close-dialog">Close</button></div>
-  <div id="dlgBody"></div>
-  <div class="actions" id="dlgActions"></div>
- </div>
-</div>
-<div class="toasts" id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
-
-<script src="app.js"></script>
+  <script src="app.js"></script>
 </body>
+
 </html>

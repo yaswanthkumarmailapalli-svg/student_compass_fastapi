@@ -68,7 +68,7 @@ async function loadBatchOptions() {
     sel.innerHTML = opts.join('');
     sel.value = [...sel.options].some(o => o.value === selectedBatch) ? selectedBatch : 'latest';
     selectedBatch = sel.value;
-  } catch (_) {}
+  } catch (_) { }
 }
 
 async function loadAllFromBackend() {
@@ -109,13 +109,31 @@ async function loadAllFromBackend() {
 }
 
 async function loadScholarshipApplications() {
+  const select = $('scholarshipApplicationId');
+  const recipientInput = $('scholarshipRecipient');
+  if (!select) return;
   try {
     const applications = await API.request('/scholarship-applications');
-    $('scholarshipApplicationOptions').innerHTML = applications.map(item =>
-      `<option value="${item.id}" label="${esc(item.student_identifier)} · ${esc(item.scholarship_scheme)} · ${esc(item.application_status)}"></option>`
+    if (!applications.length) {
+      select.innerHTML = '<option value="">No scholarship applications found in database</option>';
+      if (recipientInput) recipientInput.value = '';
+      return;
+    }
+    const previous = select.value;
+    select.innerHTML = applications.map(item =>
+      `<option value="${item.id}" data-email="${esc(item.coordinator_email || '')}">#${item.id} · ${esc(item.student_identifier)} · ${esc(item.scholarship_scheme)} (${esc(item.email_status || item.application_status)})</option>`
     ).join('');
+    if (previous && applications.some(item => String(item.id) === String(previous))) {
+      select.value = previous;
+    }
+    const syncRecipient = () => {
+      const opt = select.options[select.selectedIndex];
+      if (recipientInput) recipientInput.value = opt ? (opt.dataset.email || '') : '';
+    };
+    select.onchange = syncRecipient;
+    syncRecipient();
   } catch (err) {
-    // The rest of the dashboard stays available if scholarship records are not configured.
+    select.innerHTML = '<option value="">Could not load scholarship applications</option>';
   }
 }
 
@@ -838,7 +856,7 @@ async function sendOutreach() {
 
 async function openScholarshipPreview() {
   const appId = parseInt($('scholarshipApplicationId').value, 10);
-  if (!appId || appId < 1) { toast('Enter a valid Scholarship Application ID.', 'error'); return; }
+  if (!appId || appId < 1) { toast('Select a valid Scholarship Application.', 'error'); return; }
   try {
     const data = await API.request(`/scholarship-applications/${appId}/email-preview`);
     $('scholarshipRecipient').value = data.recipient || '';
@@ -862,6 +880,7 @@ async function sendScholarshipEmail(appId) {
     });
     closeDialog();
     showScholarshipSendStatus(res);
+    await loadScholarshipApplications();
   } catch (err) {
     toast('Send failed: ' + err.message, 'error');
     if (btn) { btn.disabled = false; btn.textContent = 'Send Verification Email'; }
@@ -884,7 +903,7 @@ function showScholarshipSendStatus(result) {
 
 async function sendScholarshipDirect() {
   const appId = parseInt($('scholarshipApplicationId').value, 10);
-  if (!appId || appId < 1) { toast('Enter a valid Scholarship Application ID.', 'error'); return; }
+  if (!appId || appId < 1) { toast('Select a valid Scholarship Application.', 'error'); return; }
   await sendScholarshipEmail(appId);
 }
 
@@ -902,7 +921,7 @@ function setTheme(theme) {
   const t = theme === 'light' ? 'light' : 'dark';
   document.documentElement.classList.add('theme-anim');
   document.documentElement.setAttribute('data-theme', t);
-  try { localStorage.setItem('sc-theme', t); } catch (e) {}
+  try { localStorage.setItem('sc-theme', t); } catch (e) { }
   $('themeToggle').setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
   document.querySelectorAll('[data-theme-opt]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.themeOpt === t)));
   setTimeout(() => document.documentElement.classList.remove('theme-anim'), 250);
@@ -989,7 +1008,7 @@ $('menuBtn').addEventListener('click', () => {
     $('menuBtn').setAttribute('aria-expanded', String(open));
   } else {
     const pinned = document.documentElement.classList.toggle('pinned');
-    try { localStorage.setItem('sc-nav', pinned ? 'pinned' : 'rail'); } catch (e) {}
+    try { localStorage.setItem('sc-nav', pinned ? 'pinned' : 'rail'); } catch (e) { }
   }
 });
 
